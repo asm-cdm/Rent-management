@@ -2104,13 +2104,13 @@ function addLedgerRow(){
   let dueDate, prevBalance=0;
   if(!r.ledger.length){ dueDate=(r.dueDate||todayDMY()); }
   else {
-    /* Add Month = the month AFTER the last row, on the tenant's due day - never the same month twice, never more than one month ahead */
+    /* Add Month = the month AFTER the last row, on the tenant's due day - never the same month twice, never beyond the current calendar month */
     const last=r.ledger[r.ledger.length-1];
     const anchor=dmyToDate(r.dueDate)||dmyToDate(last.dueDate);
     const day=anchor?anchor.getDate():1;
     const next=arRowCycle(last)+1;
     const now=new Date(), curCycle=now.getFullYear()*12+now.getMonth();
-    if(next>curCycle+1){ toast('Next month is already added', true); return; }
+    if(next>curCycle){ toast('Next month not due yet', true); return; }
     dueDate=arFmt(arDueOn(Math.floor(next/12),next%12,day));
     prevBalance=currentBalance(r);
   }
