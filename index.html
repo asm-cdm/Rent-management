@@ -1937,11 +1937,11 @@ function rentModListHtml(r){
   const rows=v.idxs.map(function(idx){
     const row=led[idx], amt=parseFloat(row.amount)||0, got=parseFloat(row.paidAmount)||0, bal=amt-got;
     const sel=rentMod.sel===idx?' sel':'';
-    return `<tr class="hx-row${sel}" data-i="${idx}" onclick="rentModSelect(${idx})"><td style="border-bottom:none;padding-bottom:0">${esc(row.dueDate||'-')}</td><td style="border-bottom:none;padding-bottom:0">${hxMoney(hxRentPart(r,row,idx))}</td><td style="border-bottom:none;padding-bottom:0">Received ${hxMoney(got)}</td></tr>
-      <tr class="hx-row${sel}" data-i="${idx}" onclick="rentModSelect(${idx})"><td colspan="3" style="padding-top:2px;color:${bal>0?'#8C2F2F':'#1e3a8a'};font-weight:700">Due ${hxMoney(bal)}</td></tr>`;
-  }).join('') || '<tr><td colspan="3" class="sub">'+(v.filtered?'No months match':'No months added yet')+'</td></tr>';
+    return `<tr class="hx-row${sel}" data-i="${idx}" onclick="rentModSelect(${idx})"><td style="border-bottom:none;padding-bottom:0">${esc(row.dueDate||'-')}</td><td style="border-bottom:none;padding-bottom:0">${hxMoney(hxRentPart(r,row,idx))}</td><td style="border-bottom:none;padding-bottom:0">${hxMoney(got)}</td><td style="border-bottom:none;padding-bottom:0">${esc(row.paidDate||'-')}</td></tr>
+      <tr class="hx-row${sel}" data-i="${idx}" onclick="rentModSelect(${idx})"><td colspan="4" style="padding-top:2px;color:${bal>0?'#8C2F2F':'#1e3a8a'};font-weight:700">Due ${hxMoney(bal)}</td></tr>`;
+  }).join('') || '<tr><td colspan="4" class="sub">'+(v.filtered?'No months match':'No months added yet')+'</td></tr>';
   const note = v.filtered ? (v.idxs.length+' of '+v.total+' months match') : (v.total>3 ? 'Showing latest 3 of '+v.total+' months. Use Search for older months.' : '');
-  return `<table class="led"><tr><th>Due Date</th><th>Rent</th><th>Received</th></tr>${rows}</table>${note?`<div class="sub" style="margin-top:6px">${note}</div>`:''}`;
+  return `<table class="led" style="font-size:12px"><tr><th>Due Date</th><th>Rent</th><th>Received</th><th>Paid Date</th></tr>${rows}</table>${note?`<div class="sub" style="margin-top:6px">${note}</div>`:''}`;
 }
 function rentModSearchToggle(){
   rentMod.searching=!rentMod.searching; if(!rentMod.searching) rentMod.q='';
